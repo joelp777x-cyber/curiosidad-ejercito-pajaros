@@ -1,0 +1,23 @@
+{
+  "name": "curiosidad-ejercito-pajaros",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts EjercitoPajaros out/ejercito-pajaros.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.2.0",
+    "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "remotion": "4.0.547",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "0.178.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.178.0",
+    "typescript": "^5.6.0"
+  }
+}
