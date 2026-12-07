@@ -1,0 +1,14 @@
+LOCUCIÓN PARA ELEVENLABS
+========================
+
+Cómo usarlo: pega SOLO el bloque de abajo (sin estas instrucciones) en ElevenLabs.
+Idioma: español. Voz: masculina, joven y rápida, tono de narrador de historias.
+Velocidad: 1,1x. Estabilidad media, estilo bajo. Sin pausas largas entre oraciones.
+Duración objetivo: 36 a 38 segundos. Si se pasa de 39, sube la velocidad a 1,15x.
+Exporta en MP3 128 kbps y guárdalo como public/audio/voz.mp3
+
+Si ElevenLabs te da los tiempos de cada palabra (timestamps), pásalos al chat
+para que los subtítulos queden clavados. Si no, se reparten a partes iguales.
+
+
+Australia declaró la guerra a unos pájaros. Eran emúes, y arrasaban los campos de trigo en 1932. El gobierno mandó al mayor Meredith con dos ametralladoras Lewis. Un granjero se rió: «Esos bichos no le tienen miedo a nadie.» Meredith apuntó, y disparó. Los emúes se dispersaron, y el fuego cayó en el hueco. Se fueron. Y volvieron. Una y otra vez. Se gastaron unas nueve mil balas. Y los emúes cruzaban el campo sin prisa. Verás: un emú corre a unos 50 kilómetros por hora. Y cambia de dirección sin avisar. Una ametralladora apunta a un lugar. El emú ya está en otro. Así que el ejército se retiró. Los pájaros ganaron. El granjero que se reía mira ahora cómo comen su trigo.

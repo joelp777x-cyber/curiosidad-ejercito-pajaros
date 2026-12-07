@@ -14,7 +14,7 @@ npm install
 
 Crea estas carpetas dentro de `public/` y pon los archivos con estos nombres:
 
-- `public/audio/voz.mp3`: la narración (exporta el guion de ElevenLabs).
+- `public/audio/voz.mp3`: la narración (exporta el guion de ElevenLabs). El texto exacto para pegar en ElevenLabs, con los ajustes de voz y velocidad, está en `public/audio/LOCUCION.txt`.
 - `public/audio/ambiente.mp3`: ambiente de campo abierto.
 - `public/audio/sfx/`: whoosh.mp3, pop.mp3, motor-camion.mp3, risa.mp3, vine-boom.mp3, ametralladora.mp3, tierra.mp3, pasos.mp3, casquillos.mp3, tic-mira.mp3, bombo.mp3, picoteo.mp3.
 
@@ -45,6 +45,7 @@ El resultado queda en `out/ejercito-pajaros.mp4`.
 - `src/Personajes.tsx`: personas y emúes con contorno negro grueso.
 - `src/Escenario.tsx`: campo de trigo, niebla, camión y caja de munición.
 - `src/Subtitulos.tsx`: subtítulos palabra por palabra y etiquetas (1932, 9.000, 50 km/h).
+- `PROMPT_MAESTRO.md`: el prompt para generar los próximos shorts con este mismo estilo, con la especificación medida y el flujo de 5 pasos.
 
 ## Limitaciones conocidas
 
