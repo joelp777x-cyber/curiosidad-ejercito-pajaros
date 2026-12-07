@@ -1,6 +1,8 @@
 # El ejército que perdió contra los pájaros
 
-Short vertical 1080x1920, 60 fps, 38 segundos. Remotion + React Three Fiber.
+Short vertical 1080x1920, 60 fps, 67 segundos, 16 escenas. Remotion + React Three Fiber.
+Formato y acabado medidos del canal de referencia: muñecos 2D con contorno grueso sobre
+un campo 3D con profundidad, subtítulos de una o dos palabras al 72 % de la altura.
 
 ## 1. Instalar (una sola vez)
 
@@ -14,7 +16,7 @@ npm install
 
 Crea estas carpetas dentro de `public/` y pon los archivos con estos nombres:
 
-- `public/audio/voz.mp3`: la narración (exporta el guion de ElevenLabs). El texto exacto para pegar en ElevenLabs, con los ajustes de voz y velocidad, está en `public/audio/LOCUCION.txt`.
+- `public/audio/voz.mp3`: la narración (exporta el guion de ElevenLabs). El texto exacto para pegar en ElevenLabs, con los ajustes de voz y velocidad, está en `public/audio/LOCUCION.txt`. Objetivo: 65 segundos para un video de 67.
 - `public/audio/ambiente.mp3`: ambiente de campo abierto.
 - `public/audio/sfx/`: whoosh.mp3, pop.mp3, motor-camion.mp3, risa.mp3, vine-boom.mp3, ametralladora.mp3, tierra.mp3, pasos.mp3, casquillos.mp3, tic-mira.mp3, bombo.mp3, picoteo.mp3.
 

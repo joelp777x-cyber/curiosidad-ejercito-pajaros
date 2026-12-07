@@ -8,8 +8,8 @@ import {Etiqueta, Subtitulos} from './Subtitulos';
 
 const CAMARA_Z = 7;
 const EMUS_BASE = [0.1, 0.9, 1.7, 2.4];
-const EXPRESION_GRANJERO: Record<number, Expresion> = {4: 'risa', 15: 'sorpresa'};
-const EXPRESION_MAYOR: Record<number, Expresion> = {5: 'enojo', 12: 'enojo'};
+const EXPRESION_GRANJERO: Record<number, Expresion> = {6: 'risa', 7: 'risa'};
+const EXPRESION_MAYOR: Record<number, Expresion> = {8: 'enojo', 9: 'enojo', 15: 'enojo'};
 const BRAZO_APUNTA = -Math.PI / 2;
 const BRAZO_REPOSO = -0.25;
 
@@ -24,20 +24,22 @@ const posicionEmu = (i: number, e: Escena, t: number, p: number, frame: number) 
   const sentido = i % 2 === 0 ? -1 : 1;
   const transcurrido = t - e.inicio;
   switch (e.id) {
-    case 6:
-      return {x: base + sentido * transcurrido * 1.2, paso: Math.sin(frame * 0.5 + i) * 0.4, cuello: 0};
-    case 7:
-      return {x: base + Math.sin(frame * 0.12 + i) * 1.2, paso: Math.sin(frame * 0.5 + i) * 0.4, cuello: 0};
-    case 9:
-      return {x: base + sentido * transcurrido * 0.4, paso: Math.sin(frame * 0.2 + i) * 0.2, cuello: 0};
+    case 3:
+      return {x: -8 + p * 16 + i * 0.6, paso: Math.sin(frame * 0.45 + i) * 0.4, cuello: 0};
     case 10:
-      return {x: -3 + p * 7 + i * 0.5, paso: Math.sin(frame * 0.6 + i) * 0.5, cuello: 0};
+      return {x: base + sentido * transcurrido * 1.3, paso: Math.sin(frame * 0.5 + i) * 0.45, cuello: 0};
     case 11:
-      return {x: base + (p < 0.5 ? p * 2 : 2 - p * 2) * 1.5, paso: 0, cuello: 0};
-    case 12:
-      return {x: base - p * 1.2, paso: 0, cuello: 0};
-    case 2:
+      return {x: base + Math.sin(frame * 0.11 + i) * 1.4, paso: Math.sin(frame * 0.5 + i) * 0.4, cuello: 0};
+    case 13:
+      return {x: base + sentido * transcurrido * 0.35, paso: Math.sin(frame * 0.2 + i) * 0.2, cuello: 0};
+    case 14:
+      return {x: -3.4 + p * 7.6 + i * 0.55, paso: Math.sin(frame * 0.65 + i) * 0.55, cuello: 0};
     case 15:
+      return {x: base + (p < 0.5 ? p * 2 : 2 - p * 2) * 1.6, paso: 0, cuello: 0};
+    case 16:
+      return {x: base - p * 1.3, paso: 0, cuello: 0};
+    case 2:
+    case 6:
       return {x: base, paso: 0, cuello: -0.3 * (0.5 + 0.5 * Math.sin(frame * 0.15 + i))};
     default:
       return {x: base, paso: 0, cuello: 0};
@@ -59,8 +61,8 @@ export const Short: React.FC = () => {
   const sx = amp * Math.sin(frame * 1.9);
   const sy = amp * Math.cos(frame * 2.3);
 
-  const mayorApunta = e.id === 5 || e.id === 12;
-  const camionX = e.id === 3 ? 4.5 - 1.7 * p : e.id === 13 ? 3.2 + 3.5 * p : 3.2;
+  const mayorApunta = e.id === 9 || e.id === 15;
+  const camionX = e.id === 5 ? 4.5 - 1.7 * p : e.id === 16 ? 3.2 + 3.5 * p : 3.2;
 
   return (
     <AbsoluteFill style={{backgroundColor: '#e9c98e'}}>
@@ -102,6 +104,22 @@ export const Short: React.FC = () => {
 
       <Subtitulos />
       {e.etiqueta && <Etiqueta texto={e.etiqueta} desde={e.inicio} />}
+
+      {/* viñeta y grano: separa a los muñecos del fondo y da acabado de video */}
+      <AbsoluteFill
+        style={{
+          background:
+            'radial-gradient(120% 85% at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.42) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, rgba(0,0,0,0) 1px 3px)',
+          pointerEvents: 'none',
+        }}
+      />
 
       <Audio src={staticFile('audio/ambiente.mp3')} volume={0.25} />
       <Audio src={staticFile('audio/voz.mp3')} />

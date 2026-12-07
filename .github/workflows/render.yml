@@ -41,7 +41,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Voz (Piper, español) ajustada a 37,5 s
+      - name: Voz (Piper, español) ajustada a 65 s
         run: |
           set -e
           pip install --quiet piper-tts
@@ -54,7 +54,7 @@ jobs:
           piper --model voz.onnx --output_file voz.wav < locucion.txt
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 voz.wav)
           echo "voz cruda: $DUR s"
-          FF=$(python3 -c "print(f'{max(0.5, min(2.0, $DUR/37.5)):.4f}')")
+          FF=$(python3 -c "print(f'{max(0.5, min(2.0, $DUR/65)):.4f}')")
           echo "atempo: $FF"
           ffmpeg -y -v error -i voz.wav -filter:a "atempo=$FF" -ar 44100 public/audio/voz.mp3
           ffprobe -v error -show_entries format=duration -of csv=p=0 public/audio/voz.mp3
@@ -63,7 +63,7 @@ jobs:
         run: |
           set -e
           for f in ambiente; do
-            [ -f "public/audio/$f.mp3" ] || ffmpeg -y -v error -f lavfi -i anullsrc=r=44100:cl=stereo -t 38 -q:a 9 "public/audio/$f.mp3"
+            [ -f "public/audio/$f.mp3" ] || ffmpeg -y -v error -f lavfi -i anullsrc=r=44100:cl=stereo -t 67 -q:a 9 "public/audio/$f.mp3"
           done
           for n in whoosh pop motor-camion risa vine-boom ametralladora tierra pasos casquillos tic-mira bombo picoteo; do
             [ -f "public/audio/sfx/$n.mp3" ] || ffmpeg -y -v error -f lavfi -i anullsrc=r=44100:cl=stereo -t 1 -q:a 9 "public/audio/sfx/$n.mp3"
